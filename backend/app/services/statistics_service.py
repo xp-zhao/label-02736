@@ -87,7 +87,8 @@ class StatisticsService:
                     'total_sum': 0,
                     'chinese_sum': 0,
                     'math_sum': 0,
-                    'english_sum': 0
+                    'english_sum': 0,
+                    'total_scores': []
                 }
             
             stats = class_stats[class_name]
@@ -96,8 +97,9 @@ class StatisticsService:
             stats['chinese_sum'] += student.chinese_score
             stats['math_sum'] += student.math_score
             stats['english_sum'] += student.english_score
+            stats['total_scores'].append(student.total_score)
         
-        # 计算平均值
+        # 计算平均值、最高分、最低分
         result = []
         for class_name, stats in class_stats.items():
             count = stats['count']
@@ -107,7 +109,9 @@ class StatisticsService:
                 'average': round(stats['total_sum'] / count, 2),
                 'chinese_avg': round(stats['chinese_sum'] / count, 2),
                 'math_avg': round(stats['math_sum'] / count, 2),
-                'english_avg': round(stats['english_sum'] / count, 2)
+                'english_avg': round(stats['english_sum'] / count, 2),
+                'max_score': max(stats['total_scores']),
+                'min_score': min(stats['total_scores'])
             })
         
         return sorted(result, key=lambda x: x['average'], reverse=True)

@@ -215,6 +215,44 @@ export class DashboardView {
                         `}
                     </div>
                 </div>
+                
+                <!-- 班级成绩柱状图 -->
+                <div class="card mt-lg">
+                    <div class="card-header">
+                        <h3 class="card-title">班级成绩统计（最高分与最低分）</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="class-stats-chart">
+                            ${StatisticsStore.classStats.length > 0 ? `
+                                ${StatisticsStore.classStats.map(classData => `
+                                    <div class="class-stats-item">
+                                        <div class="class-name">${escapeHtml(classData.class_name)}</div>
+                                        <div class="class-scores">
+                                            <div class="score-bar">
+                                                <div class="score-label">最低分</div>
+                                                <div class="score-bar-container">
+                                                    <div class="score-bar-fill min-score" style="width: ${(classData.min_score / 300) * 100}%">
+                                                        <span class="score-value">${classData.min_score}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="score-bar">
+                                                <div class="score-label">最高分</div>
+                                                <div class="score-bar-container">
+                                                    <div class="score-bar-fill max-score" style="width: ${(classData.max_score / 300) * 100}%">
+                                                        <span class="score-value">${classData.max_score}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            ` : `
+                                <div class="chart-empty">暂无班级数据</div>
+                            `}
+                        </div>
+                    </div>
+                </div>
             </div>
         `;
 
@@ -294,6 +332,84 @@ export class DashboardView {
             
             .mt-lg {
                 margin-top: 24px;
+            }
+            
+            /* 班级成绩柱状图样式 */
+            .class-stats-chart {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .class-stats-item {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .class-name {
+                font-size: 14px;
+                font-weight: 600;
+                color: #172B4D;
+            }
+            
+            .class-scores {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .score-bar {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            
+            .score-label {
+                width: 60px;
+                font-size: 12px;
+                color: #6B778C;
+            }
+            
+            .score-bar-container {
+                flex: 1;
+                height: 16px;
+                background: #F8F9FA;
+                border-radius: 8px;
+                overflow: hidden;
+                position: relative;
+            }
+            
+            .score-bar-fill {
+                height: 100%;
+                border-radius: 8px;
+                transition: width 0.5s ease;
+                position: relative;
+            }
+            
+            .score-bar-fill.min-score {
+                background: #FFAB00; /* 使用现有警告色 */
+            }
+            
+            .score-bar-fill.max-score {
+                background: #36B37E; /* 使用现有主色调 */
+            }
+            
+            .score-value {
+                position: absolute;
+                right: 8px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 12px;
+                font-weight: 600;
+                color: #fff;
+            }
+            
+            .chart-empty {
+                text-align: center;
+                padding: 40px;
+                color: #6B778C;
+                font-size: 14px;
             }
         `;
         document.head.appendChild(style);
